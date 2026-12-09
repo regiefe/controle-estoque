@@ -1,4 +1,4 @@
-FROM php:8.0-cli
+FROM php:8.2-cli
 
 # Instala extensões necessárias
 RUN apt-get update && apt-get install -y unzip zip git sqlite3
@@ -9,7 +9,7 @@ WORKDIR /app
 # Copia arquivos para dentro do container
 COPY . /app
 
-# Rodando o banco de dados
+# Cria e popula o banco de dados ao construir a imagem
 RUN sqlite3 modelo/database/loja.db < modelo/database/loja.sql
 
 # Comando padrão do container
