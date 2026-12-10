@@ -3,6 +3,10 @@ FROM php:8.2-cli
 # Instala extensões necessárias
 RUN apt-get update && apt-get install -y unzip zip git sqlite3
 
+# Instala o PHPUnit (phar) para rodar os testes dentro do container
+RUN php -r "copy('https://phar.phpunit.de/phpunit-10.phar', '/usr/local/bin/phpunit');" \
+    && chmod +x /usr/local/bin/phpunit
+
 # Cria diretório da aplicação
 WORKDIR /app
 
